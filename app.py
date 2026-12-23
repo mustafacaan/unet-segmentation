@@ -107,11 +107,13 @@ def read_annotation(file, size):
 
 
 def looks_wrong(img, folder):
-    """Very simple check of the input type, based only on the colours."""
+    """Very simple check of the input type, based only on the colours and the dark background."""
     hsv = np.asarray(img.convert("HSV").resize((64, 64)), "float32")
     gray = float((hsv[..., 1] < 25).mean())
     if folder == "liver" and gray < 0.6:
         return "This picture is colourful, so it does not look like an ultrasound scan."
+    if folder == "liver" and (hsv[..., 2] < 20).mean() < 0.25:
+        return "This picture has no dark background, so it does not look like an ultrasound scan."
     if folder == "pedestrian" and gray > 0.97:
         return "This picture has almost no colour, so it does not look like a street photo."
     return None
