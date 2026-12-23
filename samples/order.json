@@ -1,0 +1,22 @@
+{
+ "pedestrian": [
+  "FudanPed00062.png",
+  "FudanPed00071.png",
+  "PennPed00059.png",
+  "PennPed00063.png",
+  "PennPed00069.png",
+  "PennPed00005.png",
+  "PennPed00009.png",
+  "FudanPed00042.png"
+ ],
+ "liver": [
+  "Benign_13.jpg",
+  "Benign_105.jpg",
+  "Benign_76.jpg",
+  "Malignant_192.jpg",
+  "Malignant_383.jpg",
+  "Malignant_220.jpg",
+  "Normal_22.jpg",
+  "Normal_35.jpg"
+ ]
+}

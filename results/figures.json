@@ -1,0 +1,68 @@
+{
+ "pedestrian": [
+  [
+   "FudanPed00062",
+   "Both persons are found and nothing else is marked. The edges follow the true mask closely, only the feet are rounded."
+  ],
+  [
+   "PennPed00087",
+   "The man is found, but his jacket and the bag in his hand are partly missed, so the recall is lower. There are almost no false positives, just a few small dots next to the bag. The edge on the left side of the body is good."
+  ],
+  [
+   "PennPed00063",
+   "Two persons walk one behind the other and the model marks both, but only the front one is labelled. The person behind him therefore counts as a false positive. The arm in front is missed, and the edges around the heads are not clean."
+  ],
+  [
+   "FudanPed00058",
+   "The woman and the two men are found. The small people at the right edge are missed completely, they are only a few pixels wide at 128 × 128. One lower leg of the woman is cut off and the two men touch each other in the mask."
+  ],
+  [
+   "FudanPed00042",
+   "The worst test image. Both labelled persons are found, but a part of the blue van is marked too. The people on the right are also marked. They are real people without a label in the dataset, so they count as false positives. The body edges are rough."
+  ]
+ ],
+ "liver": [
+  [
+   "Malignant_405",
+   "The best test image. The liver is large and clear, and the prediction covers almost the same area as the true mask. Only the small corners of the hand-drawn polygon are rounded."
+  ],
+  [
+   "Benign_119",
+   "The whole liver is found. The edge on the right side has a small notch where bright and dark tissue meet, but there are no separate false regions."
+  ],
+  [
+   "Malignant_87",
+   "The complete liver is covered (recall 0.99), but the mask is a bit too big on the right, where the scan becomes dark. There is also one very small false spot."
+  ],
+  [
+   "Malignant_127",
+   "The liver is found, but the model also marks the dark area on the lower right as liver, so the precision drops to 0.76. A small part on the upper left is missed."
+  ],
+  [
+   "Benign_62",
+   "The worst test image. The scan is smaller and blurred, and the model finds only a small region at the top. Most of the liver is missed (recall 0.20)."
+  ]
+ ],
+ "mass": [
+  [
+   "Malignant_115",
+   "A large mass that is clearly darker than the tissue around it. The model finds it and marks nothing else. The edge is good on the left and less exact on the right."
+  ],
+  [
+   "Malignant_431",
+   "The mass is almost completely covered (recall 0.92), but the prediction continues to the lower right and there is a second false region, so the precision is only 0.32."
+  ],
+  [
+   "Malignant_310",
+   "The model marks a region at the right place, but only a part of it overlaps with the mass. The scan is noisy and the mass has almost the same brightness as the liver."
+  ],
+  [
+   "Benign_179",
+   "The mass is only a few pixels wide and is missed completely. The predicted mask is empty, so Dice is 0."
+  ],
+  [
+   "Malignant_94",
+   "The model marks a large area of normal tissue and misses the real mass on the lower left. Dice is 0 although the pixel accuracy is still 0.88."
+  ]
+ ]
+}

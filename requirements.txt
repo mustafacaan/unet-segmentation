@@ -1,0 +1,7 @@
+# CPU build of TensorFlow is enough for the app (Streamlit Community Cloud has no GPU)
+tensorflow-cpu==2.21.0
+streamlit==1.67.0
+numpy
+pillow
+matplotlib
+pandas
