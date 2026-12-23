@@ -45,24 +45,24 @@
  ],
  "mass": [
   [
-   "Malignant_115",
-   "A large mass that is clearly darker than the tissue around it. The model finds it and marks nothing else. The edge is good on the left and less exact on the right."
+   "Malignant_192",
+   "The model finds the whole mass and marks nothing else. The edge follows the true mask closely, only the right side has a slightly different shape."
   ],
   [
-   "Malignant_431",
-   "The mass is almost completely covered (recall 0.92), but the prediction continues to the lower right and there is a second false region, so the precision is only 0.32."
+   "Malignant_98",
+   "The mass is found (recall 0.82), but the predicted region is too large and continues below it, so the precision is only 0.50. There is also a very small false region on the left."
   ],
   [
-   "Malignant_310",
-   "The model marks a region at the right place, but only a part of it overlaps with the mass. The scan is noisy and the mass has almost the same brightness as the liver."
+   "Benign_13",
+   "The position is right and there are almost no false positives, but only 39% of the mass is marked. The lower part is missing."
+  ],
+  [
+   "Malignant_383",
+   "The mass is covered almost completely (recall 0.99), but the predicted region is much bigger than the mass. A dark round area at the top right is marked too, so the precision is only 0.29."
   ],
   [
    "Benign_179",
-   "The mass is only a few pixels wide and is missed completely. The predicted mask is empty, so Dice is 0."
-  ],
-  [
-   "Malignant_94",
-   "The model marks a large area of normal tissue and misses the real mass on the lower left. Dice is 0 although the pixel accuracy is still 0.88."
+   "The mass is only a few pixels wide and it is missed. The model marks a bigger area of normal tissue next to it instead, so Dice is 0 although the pixel accuracy is high."
   ]
  ]
 }

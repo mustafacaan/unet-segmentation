@@ -302,7 +302,7 @@ with tab_results:
     st.subheader("Metrics on the test images (threshold 0.5)", anchor=False)
     st.dataframe(pd.DataFrame(rows).style.format({name: "{:.3f}" for _, name in METRICS}),
                  hide_index=True, width="stretch")
-    st.caption("The test images were never used for training or for choosing the best epoch.")
+    st.caption("The test images of a model were not used for its training or for choosing its best epoch.")
 
     chosen = st.radio("Show the details of", list(MODELS), horizontal=True, key="detail",
                       format_func=lambda t: MODELS[t]["target"].capitalize())

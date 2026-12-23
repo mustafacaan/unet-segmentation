@@ -5,7 +5,7 @@ Deep Learning lab assignment 4. A compact U-Net in Keras is trained for binary s
 1. **Pedestrians** in street photos (Penn-Fudan dataset)
 2. **Liver ultrasound**: one model for the liver and one for the liver mass
 
-**Live app:** _link_
+**Live app:** https://unet-segmentation-mcan.streamlit.app
 
 In the app you can upload an image or pick a sample test image. It shows the original image, the true mask,
 the predicted mask and the overlay, together with Dice, IoU, pixel accuracy, precision and recall. If the
@@ -18,7 +18,7 @@ you can add your own mask to get the metrics.
 |---|---|---|---|---|---|---|---|---|
 | Pedestrians | 25 | 0.771 | 0.628 | 0.913 | 0.774 | 0.768 | 0.784 | 0.663 |
 | Liver | 110 | 0.891 | 0.803 | 0.959 | 0.895 | 0.886 | 0.870 | 0.784 |
-| Liver mass | 110 | 0.483 | 0.318 | 0.966 | 0.438 | 0.537 | 0.354 | 0.281 |
+| Liver mass | 110 | 0.637 | 0.467 | 0.978 | 0.613 | 0.663 | 0.476 | 0.394 |
 
 The first five scores are calculated over all test pixels together.
 
@@ -37,9 +37,10 @@ The first five scores are calculated over all test pixels together.
 ## Model and training
 
 U-Net from the lab handout: 32-64-128-256 filters in the encoder, 512 in the bottleneck, transposed convolutions
-and skip connections in the decoder, 7,760,097 parameters. Adam with learning rate 0.001, batch size 8,
-binary cross-entropy + Dice loss, 30 epochs for pedestrians, 20 for the liver and 25 for the mass.
-The training images get a random flip, zoom, brightness and contrast change.
+and skip connections in the decoder, 7,760,097 parameters. Adam, batch size 8,
+binary cross-entropy + Dice loss, 30 epochs for pedestrians, 20 for the liver and 20 for the mass.
+The training images get a random flip, zoom, brightness and contrast change. The learning rate is 0.001. The mass model
+starts from the weights of the liver model with a learning rate of 0.0005, which gave a better result than random weights.
 
 ## Run it
 
@@ -54,7 +55,7 @@ Training from the beginning:
 python -m src.download --data ../data
 python -m src.train pedestrian --data ../data --epochs 30
 python -m src.train liver --data ../data --epochs 20
-python -m src.train mass --data ../data --epochs 25
+python -m src.train mass --data ../data --epochs 20 --lr 0.0005 --init models/liver.weights.h5
 python -m src.prepare_app_data --data ../data
 ```
 
