@@ -30,7 +30,7 @@ PROBLEMS = {
 
 SAMPLE_ORDER = json.loads((ROOT / "samples" / "order.json").read_text())
 
-st.set_page_config(page_title="U-Net Segmentation", page_icon="🧩", layout="wide")
+st.set_page_config(page_title="U-Net Segmentation", layout="wide")
 st.markdown(
     """<style>
     [data-testid="stMainMenu"], [data-testid="stToolbarActions"], [data-testid="stStatusWidget"],
@@ -129,7 +129,7 @@ def png_bytes(img):
 
 
 # ---------------------------------------------------------------- page
-st.title("🧩 Semantic Segmentation with U-Net", anchor=False)
+st.title("Semantic Segmentation with U-Net", anchor=False)
 st.write(
     "Upload an image and the U-Net marks every pixel as foreground or background. There are two "
     "problems: **pedestrians** in street photos (Penn-Fudan dataset) and the **liver** and "
